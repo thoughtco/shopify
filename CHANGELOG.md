@@ -1,5 +1,17 @@
 # Changelog
 
+## v9.3.0 - 2026-11-30
+
+### What's Changed
+* Add buy now to the cart JS by @ryanmitchell in https://github.com/thoughtco/shopify/pull/403
+* Build out customer accounts: order tag, address codes and market addresses by @ryanmitchell in https://github.com/thoughtco/shopify/pull/404
+* Add order shipments and buying an order again by @ryanmitchell in https://github.com/thoughtco/shopify/pull/405
+* Add customer subscriptions, kept up to date by Shopify Flow by @ryanmitchell in https://github.com/thoughtco/shopify/pull/406
+* Add a marketing consent form for customers by @ryanmitchell in https://github.com/thoughtco/shopify/pull/407
+
+
+**Full Changelog**: https://github.com/thoughtco/shopify/compare/v9.2.0...v9.3.0
+
 ## v9.2.0 - 2026-11-26
 
 ### What's Changed
