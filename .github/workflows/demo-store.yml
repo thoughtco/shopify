@@ -2,6 +2,8 @@ name: Deploy demo store
 
 # Redeploys https://shopify-demo.docs.tc when a release is published, so the demo
 # runs the latest version (its deploy script updates thoughtco/shopify).
+# release.yml triggers it explicitly, since releases it creates with GITHUB_TOKEN
+# don't fire release events.
 on:
   release:
     types: [released]

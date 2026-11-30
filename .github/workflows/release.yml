@@ -10,7 +10,7 @@ on:
 
 permissions:
   contents: write
-  actions: write # to trigger the docs workflow
+  actions: write # to trigger the docs and demo store workflows
 
 jobs:
   build:
@@ -98,8 +98,13 @@ jobs:
           git commit -m "Update changelog for $TAG"
           git push origin HEAD:"${{ github.ref_name }}"
 
-      # Releases created with GITHUB_TOKEN don't fire release events, so start the docs sync directly
+      # Releases created with GITHUB_TOKEN don't fire release events, so start the docs sync and demo deploy directly
       - name: Publish docs
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run docs.yml --ref "${{ github.ref_name }}" -f ref="$TAG"
+
+      - name: Deploy demo store
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run demo-store.yml --ref "${{ github.ref_name }}"
